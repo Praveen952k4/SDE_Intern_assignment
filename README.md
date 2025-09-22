@@ -20,79 +20,233 @@
 </p>
   <!--[![Backers on Open Collective](https://opencollective.com/nest/backers/badge.svg)](https://opencollective.com/nest#backer)
   [![Sponsors on Open Collective](https://opencollective.com/nest/sponsors/badge.svg)](https://opencollective.com/nest#sponsor)-->
+# 🚀 SDE Intern Assessment – Nest.js & PostgreSQL API
 
-## Description
+This project is a **production-ready RESTful API** built with [Nest.js](https://nestjs.com/) for the **SDE Intern (Backend) Assessment**.  
+It demonstrates strong backend engineering practices including **secure authentication, async processing, database integration, and full containerization**.
 
-[Nest](https://github.com/nestjs/nest) framework TypeScript starter repository.
+---
 
-## Project setup
+## 📖 Features & Assignment Checklist
 
+### ✅ Core Requirements
+| Feature | Implementation | Status |
+|---------|----------------|--------|
+| **Nest.js API w/ PostgreSQL** | API built with Nest.js and PostgreSQL database | ✅ |
+| **Full CRUD Endpoints** | `ProductsController` with Create, Read, Update, Delete | ✅ |
+| **TypeORM Integration** | Entities (`Product`, `User`) managed with TypeORM | ✅ |
+| **Validation & Error Handling** | DTOs + `class-validator` + global `ValidationPipe` | ✅ |
+| **JWT Authentication** | Passport.js + JWT strategy for protected routes | ✅ |
+| **Git & GitHub** | Project version-controlled and hosted on GitHub | ✅ |
+| **Clean, Documented Code** | Modular structure with JSDoc comments | ✅ |
+
+---
+
+### 🌟 Advanced Features (Above & Beyond)
+| Feature | Implementation | Status |
+|---------|----------------|--------|
+| 🚀 **Asynchronous Jobs** | Redis + Bull queue for background tasks (e.g., sending welcome emails) | ✅ |
+| 📚 **Interactive API Docs** | Swagger (OpenAPI) auto-generated docs | ✅ |
+| 📦 **Full Containerization** | Docker + Docker Compose (API, PostgreSQL, Redis) | ✅ |
+
+---
+
+## 🏛️ System Architecture
+
+**Synchronous Flow**
+Client ➡️ Nest.js API ➡️ Auth Guard (JWT) ➡️ Controller ➡️ Service ➡️ TypeORM ➡️ PostgreSQL
+
+**Asynchronous Flow**
+
+Auth Service ➡️ Mail Service ➡️ Redis Queue ➡️ Worker ➡️ Mail Processor
+
+
+---
+
+## 🚀 Getting Started
+
+### 🔧 Prerequisites
+- [Docker & Docker Compose](https://www.docker.com/products/docker-desktop)  
+- API client: [Postman](https://www.postman.com/) or `curl`
+
+---
+
+### ⚡ Installation & Setup
+
+1️⃣ Clone the repository
 ```bash
-$ npm install
+git clone https://github.com/Praveen952k4/SDE_Intern_assignment.git
+cd sde_intern_assignment
+```
+2️⃣ Configure environment
+```
+cp .env.example .env
 ```
 
-## Compile and run the project
+(No changes required for Docker setup)
 
-```bash
-# development
-$ npm run start
-
-# watch mode
-$ npm run start:dev
-
-# production mode
-$ npm run start:prod
+3️⃣ Build and run with Docker Compose
+```
+docker-compose up --build
 ```
 
-## Run tests
+✅ This will:
 
-```bash
-# unit tests
-$ npm run test
+Build the Nest.js API
 
-# e2e tests
-$ npm run test:e2e
+Start PostgreSQL & Redis containers
 
-# test coverage
-$ npm run test:cov
+Connect all services via Docker network
+
+📌 API available at: http://localhost:3000
+
+📌 Swagger Docs: http://localhost:3000/api
+
+
+## 🛠️ API Usage & Endpoints
+
+### 🔑 Authentication
+| Method | Endpoint        | Description          |
+|--------|-----------------|----------------------|
+| POST   | `/auth/register`| Register a new user  |
+| POST   | `/auth/login`   | Log in to get JWT    |
+
+### 📦 Products (Protected by JWT)
+| Method | Endpoint            | Description        |
+|--------|---------------------|--------------------|
+| POST   | `/products`         | Create a new product |
+| GET    | `/products`         | Get all products   |
+| GET    | `/products/:id`     | Get product by ID  |
+| PATCH  | `/products/:id`     | Update product     |
+| DELETE | `/products/:id`     | Delete product     |
+
+
+
+### 🖥️ Example Workflow (via curl)
+
+1️⃣ Register a new user
+```
+curl --location --request POST 'http://localhost:3000/auth/register' \
+--header 'Content-Type: application/json' \
+--data-raw '{
+  "email": "testuser@example.com",
+  "password": "Password123!"
+}'
 ```
 
-## Deployment
-
-When you're ready to deploy your NestJS application to production, there are some key steps you can take to ensure it runs as efficiently as possible. Check out the [deployment documentation](https://docs.nestjs.com/deployment) for more information.
-
-If you are looking for a cloud-based platform to deploy your NestJS application, check out [Mau](https://mau.nestjs.com), our official platform for deploying NestJS applications on AWS. Mau makes deployment straightforward and fast, requiring just a few simple steps:
-
-```bash
-$ npm install -g @nestjs/mau
-$ mau deploy
+2️⃣ Login to get JWT
+```
+curl --location --request POST 'http://localhost:3000/auth/login' \
+--header 'Content-Type: application/json' \
+--data-raw '{
+  "email": "testuser@example.com",
+  "password": "Password123!"
+}'
 ```
 
-With Mau, you can deploy your application in just a few clicks, allowing you to focus on building features rather than managing infrastructure.
+3️⃣ Create a Product (Protected)
+```
+curl --location --request POST 'http://localhost:3000/products' \
+--header 'Authorization: Bearer <YOUR_JWT_TOKEN>' \
+--header 'Content-Type: application/json' \
+--data-raw '{
+  "name": "Wireless Mechanical Keyboard",
+  "description": "75% layout keyboard with hot-swappable switches and RGB",
+  "price": 89.99,
+  "stock": 150
+}'
 
-## Resources
+```
+4️⃣ Get Product by ID
+```
+curl --location --request GET 'http://localhost:3000/products/<YOUR_PRODUCT_ID>' \
+--header 'Authorization: Bearer <YOUR_JWT_TOKEN>'
+```
 
-Check out a few resources that may come in handy when working with NestJS:
+5️⃣ Update Product
+```
+curl --location --request PATCH 'http://localhost:3000/products/<YOUR_PRODUCT_ID>' \
+--header 'Authorization: Bearer <YOUR_JWT_TOKEN>' \
+--header 'Content-Type: application/json' \
+--data-raw '{
+  "price": 84.50
+}'
 
-- Visit the [NestJS Documentation](https://docs.nestjs.com) to learn more about the framework.
-- For questions and support, please visit our [Discord channel](https://discord.gg/G7Qnnhy).
-- To dive deeper and get more hands-on experience, check out our official video [courses](https://courses.nestjs.com/).
-- Deploy your application to AWS with the help of [NestJS Mau](https://mau.nestjs.com) in just a few clicks.
-- Visualize your application graph and interact with the NestJS application in real-time using [NestJS Devtools](https://devtools.nestjs.com).
-- Need help with your project (part-time to full-time)? Check out our official [enterprise support](https://enterprise.nestjs.com).
-- To stay in the loop and get updates, follow us on [X](https://x.com/nestframework) and [LinkedIn](https://linkedin.com/company/nestjs).
-- Looking for a job, or have a job to offer? Check out our official [Jobs board](https://jobs.nestjs.com).
+```
+6️⃣ Delete Product
+```
+curl --location --request DELETE 'http://localhost:3000/products/<YOUR_PRODUCT_ID>' \
+--header 'Authorization: Bearer <YOUR_JWT_TOKEN>'
+```
 
-## Support
 
-Nest is an MIT-licensed open source project. It can grow thanks to the sponsors and support by the amazing backers. If you'd like to join them, please [read more here](https://docs.nestjs.com/support).
+### 🧪 Running Tests
 
-## Stay in touch
+Run tests without Docker:
+```
+# Install dependencies
+npm install
 
-- Author - [Kamil Myśliwiec](https://twitter.com/kammysliwiec)
-- Website - [https://nestjs.com](https://nestjs.com/)
-- Twitter - [@nestframework](https://twitter.com/nestframework)
+# Run Jest test suite
+npm run test
 
-## License
+```
 
-Nest is [MIT licensed](https://github.com/nestjs/nest/blob/master/LICENSE).
+### 📊 Database Schema
+product Table
+
+```
+
+CREATE EXTENSION IF NOT EXISTS "pgcrypto";
+
+CREATE TABLE "product" (
+    "id" UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+    "name" VARCHAR(255) NOT NULL,
+    "description" TEXT,
+    "price" NUMERIC(10, 2) NOT NULL,
+    "stock" INTEGER DEFAULT 0,
+    "created_at" TIMESTAMP WITH TIME ZONE NOT NULL DEFAULT NOW(),
+    "updated_at" TIMESTAMP WITH TIME ZONE NOT NULL DEFAULT NOW()
+);
+
+```
+
+
+### TypeORM Entity Mapping
+
+@PrimaryGeneratedColumn('uuid') → id UUID PRIMARY KEY
+
+@Column({ type: 'varchar' }) → name VARCHAR(255)
+
+@Column({ type: 'decimal' }) → price NUMERIC(10, 2)
+
+@CreateDateColumn() → created_at TIMESTAMP
+
+@UpdateDateColumn() → updated_at TIMESTAMP
+
+
+
+
+### 🏆 Highlights
+
+Clean, modular Nest.js architecture
+
+Secure JWT authentication system
+
+Async job processing with Redis + Bull
+
+Swagger API docs out of the box
+
+Fully Dockerized setup for easy deployment
+
+
+
+
+### 👨‍💻 Author
+
+Praveen – Backend Developer (SDE Intern Assessment)
+📌 GitHub: [Praveen952k4](https://github.com/Praveen952k4)
+
+
+
+
